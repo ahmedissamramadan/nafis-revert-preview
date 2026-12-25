@@ -18,8 +18,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack site
-        run: mkdir -p site && unzip -q *.zip -d site
+      - name: Unpack newest site zip
+        run: |
+          mkdir -p site
+          newest=$(ls -t *.zip | head -1)
+          echo "unpacking $newest"
+          unzip -qo "$newest" -d site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
